@@ -1,0 +1,36 @@
+{
+  "model_name": "Logistic Regression",
+  "model_path": "models/logistic_regression_tuned.pkl",
+  "threshold": 0.283,
+  "target_recall": 0.8,
+  "cv_roc_auc_mean": 0.8424,
+  "cv_roc_auc_std": 0.026,
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "invalid_zero_cols": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "train_medians": {
+    "Pregnancies": 3.0,
+    "Glucose": 117.0,
+    "BloodPressure": 72.0,
+    "SkinThickness": 29.0,
+    "Insulin": 125.0,
+    "BMI": 32.4,
+    "DiabetesPedigreeFunction": 0.38,
+    "Age": 29.0
+  },
+  "is_calibrated": false
+}

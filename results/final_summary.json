@@ -1,0 +1,284 @@
+{
+  "dataset_audit": {
+    "raw_rows": 768,
+    "duplicates": 0,
+    "rows_used": 768,
+    "class_0": 500,
+    "class_1": 268,
+    "positive_rate": 0.349,
+    "train_rows": 614,
+    "train_pos": 214,
+    "test_rows": 154,
+    "test_pos": 54,
+    "invalid_zeros": {
+      "Glucose": {
+        "count": 5,
+        "percent": 0.65
+      },
+      "BloodPressure": {
+        "count": 35,
+        "percent": 4.56
+      },
+      "SkinThickness": {
+        "count": 227,
+        "percent": 29.56
+      },
+      "Insulin": {
+        "count": 374,
+        "percent": 48.7
+      },
+      "BMI": {
+        "count": 11,
+        "percent": 1.43
+      }
+    }
+  },
+  "deploy_selection": {
+    "model_name": "Logistic Regression",
+    "model_path": "models/logistic_regression_tuned.pkl",
+    "threshold": 0.283,
+    "target_recall": 0.8,
+    "cv_roc_auc_mean": 0.8424,
+    "cv_roc_auc_std": 0.026,
+    "features": [
+      "Pregnancies",
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI",
+      "DiabetesPedigreeFunction",
+      "Age"
+    ],
+    "invalid_zero_cols": [
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI"
+    ],
+    "train_medians": {
+      "Pregnancies": 3.0,
+      "Glucose": 117.0,
+      "BloodPressure": 72.0,
+      "SkinThickness": 29.0,
+      "Insulin": 125.0,
+      "BMI": 32.4,
+      "DiabetesPedigreeFunction": 0.38,
+      "Age": 29.0
+    },
+    "is_calibrated": false
+  },
+  "oof_thresholds": {
+    "Logistic Regression": {
+      "threshold": 0.283,
+      "oof_recall": 0.8037,
+      "oof_precision": 0.5811
+    },
+    "Decision Tree": {
+      "threshold": 0.1951,
+      "oof_recall": 0.8131,
+      "oof_precision": 0.5148
+    },
+    "Random Forest": {
+      "threshold": 0.3318,
+      "oof_recall": 0.8037,
+      "oof_precision": 0.6143
+    }
+  },
+  "repeated_cv": [
+    {
+      "Model": "Logistic Regression (Baseline)",
+      "ROC-AUC Mean": 0.8425,
+      "ROC-AUC Std": 0.026,
+      "PR-AUC Mean": 0.7406,
+      "PR-AUC Std": 0.0579,
+      "Recall Mean": 0.5735,
+      "Recall Std": 0.0784,
+      "Precision Mean": 0.7523,
+      "F1 Mean": 0.6461,
+      "Accuracy Mean": 0.7829
+    },
+    {
+      "Model": "Decision Tree (Baseline)",
+      "ROC-AUC Mean": 0.6548,
+      "ROC-AUC Std": 0.0296,
+      "PR-AUC Mean": 0.4599,
+      "PR-AUC Std": 0.0287,
+      "Recall Mean": 0.5654,
+      "Recall Std": 0.064,
+      "Precision Mean": 0.5455,
+      "F1 Mean": 0.5526,
+      "Accuracy Mean": 0.6819
+    },
+    {
+      "Model": "Random Forest (Baseline)",
+      "ROC-AUC Mean": 0.8174,
+      "ROC-AUC Std": 0.037,
+      "PR-AUC Mean": 0.7068,
+      "PR-AUC Std": 0.057,
+      "Recall Mean": 0.5797,
+      "Recall Std": 0.0631,
+      "Precision Mean": 0.6796,
+      "F1 Mean": 0.6219,
+      "Accuracy Mean": 0.7547
+    },
+    {
+      "Model": "Logistic Regression (Tuned)",
+      "ROC-AUC Mean": 0.8424,
+      "ROC-AUC Std": 0.026,
+      "PR-AUC Mean": 0.7405,
+      "PR-AUC Std": 0.0579,
+      "Recall Mean": 0.5812,
+      "Recall Std": 0.0666,
+      "Precision Mean": 0.7552,
+      "F1 Mean": 0.653,
+      "Accuracy Mean": 0.7856
+    },
+    {
+      "Model": "Decision Tree (Tuned)",
+      "ROC-AUC Mean": 0.7563,
+      "ROC-AUC Std": 0.0414,
+      "PR-AUC Mean": 0.6021,
+      "PR-AUC Std": 0.063,
+      "Recall Mean": 0.5446,
+      "Recall Std": 0.132,
+      "Precision Mean": 0.6161,
+      "F1 Mean": 0.5649,
+      "Accuracy Mean": 0.7166
+    },
+    {
+      "Model": "Random Forest (Tuned)",
+      "ROC-AUC Mean": 0.8376,
+      "ROC-AUC Std": 0.0352,
+      "PR-AUC Mean": 0.7365,
+      "PR-AUC Std": 0.0668,
+      "Recall Mean": 0.5378,
+      "Recall Std": 0.0757,
+      "Precision Mean": 0.7217,
+      "F1 Mean": 0.6119,
+      "Accuracy Mean": 0.7639
+    }
+  ],
+  "tuned_test_results": [
+    {
+      "Model": "Logistic Regression",
+      "Operating Point": "Default (0.50)",
+      "Threshold": 0.5,
+      "Accuracy": 0.6948,
+      "Precision": 0.5745,
+      "Recall": 0.5,
+      "F1-score": 0.5347,
+      "ROC-AUC": 0.8128,
+      "PR-AUC": 0.6732,
+      "TN": 80,
+      "FP": 20,
+      "FN": 27,
+      "TP": 27
+    },
+    {
+      "Model": "Logistic Regression",
+      "Operating Point": "OOF Recall>=0.80",
+      "Threshold": 0.283,
+      "Accuracy": 0.7273,
+      "Precision": 0.5769,
+      "Recall": 0.8333,
+      "F1-score": 0.6818,
+      "ROC-AUC": 0.8128,
+      "PR-AUC": 0.6732,
+      "TN": 67,
+      "FP": 33,
+      "FN": 9,
+      "TP": 45
+    },
+    {
+      "Model": "Decision Tree",
+      "Operating Point": "Default (0.50)",
+      "Threshold": 0.5,
+      "Accuracy": 0.7727,
+      "Precision": 0.6557,
+      "Recall": 0.7407,
+      "F1-score": 0.6957,
+      "ROC-AUC": 0.8038,
+      "PR-AUC": 0.6497,
+      "TN": 79,
+      "FP": 21,
+      "FN": 14,
+      "TP": 40
+    },
+    {
+      "Model": "Decision Tree",
+      "Operating Point": "OOF Recall>=0.80",
+      "Threshold": 0.1951,
+      "Accuracy": 0.7468,
+      "Precision": 0.6087,
+      "Recall": 0.7778,
+      "F1-score": 0.6829,
+      "ROC-AUC": 0.8038,
+      "PR-AUC": 0.6497,
+      "TN": 73,
+      "FP": 27,
+      "FN": 12,
+      "TP": 42
+    },
+    {
+      "Model": "Random Forest",
+      "Operating Point": "Default (0.50)",
+      "Threshold": 0.5,
+      "Accuracy": 0.7468,
+      "Precision": 0.6744,
+      "Recall": 0.537,
+      "F1-score": 0.5979,
+      "ROC-AUC": 0.8061,
+      "PR-AUC": 0.67,
+      "TN": 86,
+      "FP": 14,
+      "FN": 25,
+      "TP": 29
+    },
+    {
+      "Model": "Random Forest",
+      "Operating Point": "OOF Recall>=0.80",
+      "Threshold": 0.3318,
+      "Accuracy": 0.7013,
+      "Precision": 0.5526,
+      "Recall": 0.7778,
+      "F1-score": 0.6462,
+      "ROC-AUC": 0.8061,
+      "PR-AUC": 0.67,
+      "TN": 66,
+      "FP": 34,
+      "FN": 12,
+      "TP": 42
+    }
+  ],
+  "bloodpressure_ablation": [
+    {
+      "Model": "Logistic Regression",
+      "AUC (8 features)": 0.8424,
+      "AUC (no BloodPressure)": 0.8437,
+      "Delta AUC (no BP - full)": 0.0012,
+      "Recall (8 features)": 0.5812,
+      "Recall (no BloodPressure)": 0.5812,
+      "Delta Recall (no BP - full)": 0.0
+    },
+    {
+      "Model": "Decision Tree",
+      "AUC (8 features)": 0.7563,
+      "AUC (no BloodPressure)": 0.7663,
+      "Delta AUC (no BP - full)": 0.01,
+      "Recall (8 features)": 0.5446,
+      "Recall (no BloodPressure)": 0.5571,
+      "Delta Recall (no BP - full)": 0.0126
+    },
+    {
+      "Model": "Random Forest",
+      "AUC (8 features)": 0.8376,
+      "AUC (no BloodPressure)": 0.8389,
+      "Delta AUC (no BP - full)": 0.0013,
+      "Recall (8 features)": 0.5378,
+      "Recall (no BloodPressure)": 0.558,
+      "Delta Recall (no BP - full)": 0.0202
+    }
+  ]
+}
